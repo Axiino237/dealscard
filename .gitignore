@@ -1,0 +1,29 @@
+# Common
+node_modules/
+dist/
+build/
+.DS_Store
+.env
+*.log
+*.txt
+*.bak
+*_backup.*
+
+# Android
+.gradle/
+local.properties
+*.iml
+*.hprof
+.cxx/
+*.keystore
+!debug.keystore
+
+# iOS
+Pods/
+DerivedData/
+*.jsbundle
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebug-*.log

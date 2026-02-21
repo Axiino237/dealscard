@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "dev": "deals-26e8d",
+    "prod": "antygravity-prod"
+  }
+}

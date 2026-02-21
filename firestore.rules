@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /rooms/{roomId} {
+      allow read: if request.auth != null;
+
+      allow write: if false; // only Cloud Functions
+    }
+
+    match /rooms/{roomId}/players/{userId} {
+      allow read: if request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // Phase 2: Strictly protect engine/deck state
+    match /rooms/{roomId}/private/{document=**} {
+      allow read, write: if false; // Admin SDK only
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth.uid == userId;
+    }
+
+    // Matchmaking queue protection
+    match /matchQueue/{userId} {
+      allow read, write: if request.auth.uid == userId;
+    }
+  }
+}

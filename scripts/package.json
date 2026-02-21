@@ -1,0 +1,10 @@
+{
+    "name": "anty-load-tester",
+    "version": "1.0.0",
+    "main": "load_test.js",
+    "dependencies": {
+        "firebase": "^11.3.1",
+        "axios": "^1.6.7",
+        "firebase-admin": "^13.1.0"
+    }
+}
